@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Oficina Virtual YouTube</title>
+  <link rel="stylesheet" href="/style.css" />
+  <script type="importmap">
+    { "imports": {
+        "three": "/vendor/three/build/three.module.js",
+        "three/addons/": "/vendor/three/examples/jsm/"
+    } }
+  </script>
+</head>
+<body>
+  <div id="scene"></div>
+  <div id="hint">Arrastra para girar · rueda para acercar</div>
+
+  <aside id="panel">
+    <header>
+      <h1>🎬 Oficina Virtual</h1>
+      <div id="status" class="chips"></div>
+    </header>
+
+    <section>
+      <h2>Nuevo video</h2>
+      <form id="newProject">
+        <textarea name="idea" rows="3" placeholder="Idea del video. Ej: un gato astronauta descubre un planeta hecho de queso" required></textarea>
+        <div class="row">
+          <label>Escenas <input name="sceneCount" type="number" min="2" max="12" value="6" /></label>
+          <label>Idioma <input name="language" value="español" /></label>
+        </div>
+        <input name="style" placeholder="Estilo visual (opcional): Pixar 3D, anime, cinematográfico…" />
+        <button type="submit">Producir video</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Aprobaciones <span id="approvalCount" class="badge">0</span></h2>
+      <div id="approvals" class="list"><p class="empty">Nada pendiente.</p></div>
+    </section>
+
+    <section>
+      <h2>Proyectos</h2>
+      <div id="projects" class="list"><p class="empty">Aún no hay proyectos.</p></div>
+    </section>
+
+    <section>
+      <h2>Comentarios</h2>
+      <button id="checkComments" class="secondary">Revisar comentarios de YouTube ahora</button>
+      <details>
+        <summary>Responder un comentario de TikTok</summary>
+        <p class="note">TikTok no da acceso por API a los comentarios: pega uno aquí y la agente te redacta la respuesta.</p>
+        <form id="tiktokReply">
+          <input name="author" placeholder="Autor (opcional)" />
+          <textarea name="comment" rows="2" placeholder="Comentario" required></textarea>
+          <button type="submit" class="secondary">Redactar respuesta</button>
+          <output id="tiktokOut"></output>
+        </form>
+      </details>
+    </section>
+
+    <section>
+      <h2>Actividad</h2>
+      <ol id="logs"></ol>
+    </section>
+  </aside>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

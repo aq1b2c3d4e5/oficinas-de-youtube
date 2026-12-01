@@ -1,0 +1,6 @@
+node_modules/
+.env
+data/
+media/
+.claude/settings.local.json
+.playwright-mcp/
